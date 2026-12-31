@@ -77,8 +77,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 .hero h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:10px;background:rgba(11,79,214,.16);border-radius:4px;z-index:-1}
 .hero-sub{font-size:1.13rem;color:var(--muted);max-width:560px}
 .hero-sub strong{color:var(--navy)}
-.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 22px}
-.hero-note{font-size:.92rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 20px}
+.hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:30px 0 20px;max-width:560px}.hero-actions .btn{justify-content:center;text-align:center;width:100%;min-height:54px}
+.hero-note{font-size:.92rem;color:var(--muted);display:grid;grid-template-columns:1fr 1fr;gap:9px 18px;max-width:560px}
 .hero-note span{display:inline-flex;align-items:center;gap:7px}
 .hero-note svg{width:16px;height:16px;color:var(--green);flex:none}
 
@@ -98,6 +98,14 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 .board-foot{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.88rem;color:var(--muted)}
 .board-foot b{color:var(--navy)}
 
+/* Brands slider */
+.brands{background:var(--navy);color:#fff;padding:26px 0;overflow:hidden}
+.brands h2{color:#fff;text-align:center;font-size:1rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px}
+.brands-track{display:flex;gap:56px;width:max-content;animation:brandSlide 28s linear infinite;align-items:center}
+.brands:hover .brands-track{animation-play-state:paused}
+.brands-track span{font-family:"Archivo",sans-serif;font-weight:800;font-size:1.15rem;color:#dbe7ff;white-space:nowrap;opacity:.92}
+@keyframes brandSlide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.brands-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}}
 /* Trust strip */
 .trust{background:var(--navy);color:#fff;padding:0}
 .trust-grid{display:grid;grid-template-columns:repeat(4,1fr)}
@@ -192,12 +200,12 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 .step p{color:var(--muted);font-size:.93rem}
 
 /* Tools + about */
-.tools-grid{display:flex;flex-wrap:wrap;gap:12px}
-.tool{border:1px solid var(--line);border-radius:999px;padding:11px 20px;font-weight:700;color:var(--navy);background:#fff;display:inline-flex;align-items:center;gap:9px}
-.tool i{width:8px;height:8px;border-radius:50%;background:var(--blue)}
-.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center}
-.about-card{background:linear-gradient(155deg,var(--blue),var(--navy));border-radius:24px;color:#fff;padding:38px;text-align:center}
-.about-card .about-photo{width:min(250px,100%);height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 14%;border-radius:20px;border:3px solid rgba(255,255,255,.65);display:block;margin:0 auto 22px;box-shadow:0 16px 36px rgba(4,18,46,.35)}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+.tool{border:1px solid var(--line);border-radius:16px;padding:16px 10px;font-weight:700;color:var(--navy);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;aspect-ratio:1;transition:border-color .2s,box-shadow .2s,transform .2s}.tool:hover{border-color:var(--blue);box-shadow:var(--shadow);transform:translateY(-3px)}
+.tool i{width:44px;height:44px;border-radius:12px;background:var(--sky);color:var(--blue);display:grid;place-items:center;font-style:normal;font-family:"Archivo",sans-serif;font-weight:800;font-size:1.05rem}
+.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:stretch}
+.about-card{background:linear-gradient(155deg,var(--blue),var(--navy));border-radius:24px;color:#fff;padding:38px;text-align:center;height:100%;display:flex;flex-direction:column;justify-content:center}
+.about-card .about-photo{width:min(300px,100%);height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 14%;border-radius:20px;border:3px solid rgba(255,255,255,.65);display:block;margin:0 auto 22px;box-shadow:0 16px 36px rgba(4,18,46,.35)}
 .about-card h3{color:#fff;font-size:1.5rem}
 .about-card p{color:#cfe0fb;margin-top:6px}
 .about-card .roles{margin-top:22px;display:grid;gap:9px;font-size:.92rem}
@@ -243,7 +251,12 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 .contact .btn:hover{background:var(--sky)}
 .contact .mail{display:block;margin-top:20px;color:#fff;font-weight:700;text-decoration:none;padding:8px}
 footer{background:var(--navy);color:#b9cdf2;padding:34px 0 calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-top:1px solid rgba(255,255,255,.14)}
-.footer-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:center}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;align-items:start}
+.footer-grid h3{color:#fff;font-size:1.25rem;margin-bottom:6px}.footer-grid p{color:#b9cdf2;font-size:.94rem}
+.footer-col b{display:block;margin-bottom:12px}.footer-col a{display:block;color:#b9cdf2;text-decoration:none;padding:4px 0;font-weight:500}.footer-col a:hover{color:#fff}
+.footer-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.footer-actions a{color:#fff;text-decoration:none;font-weight:700;font-size:.88rem;padding:8px 14px;border-radius:9px;background:rgba(255,255,255,.12)}.footer-actions a.f-wa{background:#128c4a}.footer-actions a.f-li{background:#0a66c2}.footer-actions a.f-mail{background:#fff;color:var(--navy)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.16);margin-top:26px;padding-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.88rem}
+@media (max-width:760px){.footer-grid{grid-template-columns:1fr}}
 footer b{color:#fff;font-family:"Archivo",sans-serif}
 .footer-links{display:flex;flex-wrap:wrap;gap:4px}
 .footer-links a{color:#b9cdf2;text-decoration:none;font-weight:600;padding:9px 12px;border-radius:999px}
@@ -278,8 +291,7 @@ footer b{color:#fff;font-family:"Archivo",sans-serif}
   .case-stats div{padding:11px}
   .case-stats b{font-size:1.1rem}
   .case-visual,.case-body,.audit-form,.audit-result,.about-card{padding:26px 22px}
-  .hero-actions{flex-direction:column}
-  .hero-actions .btn{width:100%}
+  .hero-actions{grid-template-columns:1fr 1fr}.hero-note{grid-template-columns:1fr}
   .avail{font-size:.82rem}
   .brand small{display:none}
 }
@@ -330,23 +342,22 @@ footer b{color:#fff;font-family:"Archivo",sans-serif}
       <div class="hero-main">
         <span class="avail"><i></i> Based in Lahore. Partnering with clients worldwide.</span>
         <h1>Your customers are searching. Make sure they <span class="hl">find you first.</span></h1>
-        <p class="hero-sub">I am <strong>Huzaifa Faisal</strong>, an SEO strategist and team lead with <strong>3+ years of experience</strong> across education, local services, SaaS and B2B e-commerce. I diagnose why websites underperform in search, prioritize the interventions with the greatest commercial impact, and execute technical SEO, content strategy, authority building and local search as one accountable growth program.</p>
+        <p class="hero-sub">I am <strong>Huzaifa Faisal</strong>, an SEO strategist and team lead with <strong>4 years of experience</strong> across education, local services, SaaS and B2B e-commerce. I diagnose why websites underperform in search, prioritize the interventions with the greatest commercial impact, and execute technical SEO, content strategy, authority building and local search as one accountable growth program.</p>
       </div>
       <div class="hero-foot">
         <div class="hero-actions">
-          <a class="btn" href="#audit">Request my free SEO audit
+          <a class="btn" href="#audit">Get My Free SEO Audit
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn ghost" href="#work">Review the case studies</a>
-          <a class="btn whatsapp" href="https://wa.me/923125815333?text=Assalamualaikum%20Huzaifa%2C%20I%20would%20like%20a%20free%20SEO%20audit%20of%20my%20website." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg> WhatsApp me</a>
+          <a class="btn ghost" href="#work">See Real Case Studies</a>
+          <a class="btn whatsapp" href="https://wa.me/923125815333?text=Assalamualaikum%20Huzaifa%2C%20I%20would%20like%20a%20free%20SEO%20audit%20of%20my%20website." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg> WhatsApp Me</a>
           <a class="btn linkedin linkedin-link" href="https://www.linkedin.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452z"/></svg> Connect on LinkedIn</a>
         </div>
         <div class="hero-note">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> No guaranteed rankings. Transparent scope and reporting.</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Monthly reporting tied to business outcomes</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> SEMrush Academy certified, August 2025</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> BS Computer Science, Superior University</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> <a href="tel:+923125815333" style="color:inherit;text-decoration:none;font-weight:600">+92 312 5815333</a></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Free audit, no obligation</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Real GSC proof in case studies</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Monthly reporting, clear results</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Based in Lahore, working worldwide</span>
         </div>
       </div>
 
@@ -369,14 +380,10 @@ footer b{color:#fff;font-family:"Archivo",sans-serif}
     </div>
   </div>
 
-  <!-- PROOF STRIP -->
-  <div class="trust">
-    <div class="wrap trust-grid">
-      <div class="trust-item"><b>900 to 1,800</b><span>indexed pages recovered on CertBoosters, exceeding the original baseline</span></div>
-      <div class="trust-item"><b>1,478 backlinks</b><span>secured across 16 approved vendors for a site launched from zero</span></div>
-      <div class="trust-item"><b>30+ local websites</b><span>audited and optimized, with top 3 rankings for competitive local terms</span></div>
-      <div class="trust-item"><b>22 SaaS trade pages</b><span>architected for Sync Reviews and made fully readable to AI crawlers</span></div>
-    </div>
+  <!-- BRANDS -->
+  <div class="brands" aria-label="Brands I work with">
+    <div class="wrap"><h2>Brands I Work With</h2></div>
+    <div class="brands-track"><span>PASS4FUTURE</span><span>CertBoosters</span><span>ITExamsTopics</span><span>Study4Exam</span><span>Sync Reviews</span><span>The Dentist</span><span>Sidewalk Repair Queens</span><span>Sidewalk Repairs Queens</span><span>Eden Prime</span><span>Shopye Deals</span><span>PASS4FUTURE</span><span>CertBoosters</span><span>ITExamsTopics</span><span>Study4Exam</span><span>Sync Reviews</span><span>The Dentist</span><span>Sidewalk Repair Queens</span><span>Sidewalk Repairs Queens</span><span>Eden Prime</span><span>Shopye Deals</span></div>
   </div>
 
   <!-- SERVICES -->
@@ -384,8 +391,8 @@ footer b{color:#fff;font-family:"Archivo",sans-serif}
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow">Capabilities</span>
-        <h2>Every lever that drives organic growth, managed as one strategy</h2>
-        <p>Rankings stall when technical faults, unfocused content and weak authority pull in different directions. I align all three around commercial intent, so every page, link and profile asset works toward enquiries and revenue. Select the capabilities relevant to your business and they will be built into your audit brief below.</p>
+        <h2>SEO Services Built Around Your Business Goals</h2>
+        <p>Rankings suffer when technical issues, weak content and low authority work against each other. I fix all three together, focused on enquiries and revenue. Select the services your business needs and they will be added to your free audit brief below.</p>
       </div>
       <div class="services-grid" id="servicesGrid"></div>
       <p class="services-note" id="servicesNote">Nothing selected yet. Request the complimentary audit on its own and I will identify where your growth is actually constrained.</p>
@@ -636,9 +643,9 @@ footer b{color:#fff;font-family:"Archivo",sans-serif}
         <article class="mini-case reveal">
           <span class="tag2">E-COMMERCE, FREELANCE</span>
           <h3>Shopye Deals Distribution</h3>
-          <p>Freelance SEO content and off-page support for an e-commerce operation competing for visibility in a crowded retail landscape.</p>
+          <p>Freelance SEO content and off-page support for an e-commerce operation. I also wrote all the blogs for this website.</p>
           <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Search-optimized content supporting organic visibility and on-site engagement</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Search-optimized blog content written by me, supporting organic visibility and on-site engagement</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Off-page activity strengthening the backlink profile and domain authority</li>
           </ul>
         </article>
@@ -745,7 +752,7 @@ footer b{color:#fff;font-family:"Archivo",sans-serif}
         <p>Lahore, Pakistan</p>
         <div class="roles">
           <span>SEO Strategist and Team Lead, Intellectual Works</span>
-          <span>3+ years across education, local services, SaaS and B2B e-commerce</span>
+          <span>4 years across education, local services, SaaS and B2B e-commerce</span>
           <span>BS Computer Science, Superior University, 2020 to 2024</span>
           <span>Languages. English, Urdu and Hindku</span>
           <span>Remote engagements, clients worldwide</span>
@@ -754,7 +761,7 @@ footer b{color:#fff;font-family:"Archivo",sans-serif}
       <div class="about-copy reveal">
         <span class="eyebrow">About</span>
         <h2>Strategy leadership, backed by hands-on execution</h2>
-        <p>I am an SEO strategist with <strong>3+ years of experience</strong> across education, local services, SaaS and B2B e-commerce. I hold a <strong>BS in Computer Science from Superior University (2020 to 2024)</strong> and work fluently in English, Urdu and Hindku.</p>
+        <p>I am an SEO strategist with <strong>4 years of experience</strong> across education, local services, SaaS and B2B e-commerce. I hold a <strong>BS in Computer Science from Superior University (2020 to 2024)</strong> and work fluently in English, Urdu and Hindku.</p>
         <p>At Intellectual Works in Lahore, I lead a team of 4 across <strong>four USA-targeted certification exam websites</strong>, with accountability spanning technical SEO, on-page optimization, content strategy, off-page authority building, guest posting outreach, YouTube SEO and AI search visibility. Local SEO sits within that broader practice as one discipline among several, which means local campaigns benefit from the same technical rigor I apply to national and international properties.</p>
         <p>The record includes recovering <strong>CertBoosters from roughly 900 to roughly 1,800 indexed pages</strong>, securing <strong>1,478 backlinks across 16 vendors</strong> for ITEXAMSTOPICS, and leading SEO for <strong>Sync Reviews</strong>, where I architected 22 trade pages and made a JavaScript-rendered platform fully readable to AI search. For local businesses such as <strong>The Dentist in DHA Lahore</strong>, I have built complete service page architectures and audited both website and Google Business Profile in forensic detail. I am also building <strong>Quran Meadow</strong>, my own online Quran academy serving students worldwide.</p>
         <p>My operating principle is straightforward. Establish the real constraint before prescribing anything, commit the plan to writing, execute in the correct sequence, and report with complete candor every month. Where SEO is not yet the right investment for your business, I will tell you plainly.</p>
@@ -842,19 +849,35 @@ footer b{color:#fff;font-family:"Archivo",sans-serif}
 </main>
 
 <footer>
-  <div class="wrap footer-grid">
-    <div><b>Huzaifa Faisal</b><br>SEO strategist in Lahore, partnering with businesses across Pakistan and worldwide.</div>
-    <nav class="footer-links" aria-label="Footer navigation">
-      <a href="#services">Services</a>
-      <a href="#work">Case Studies</a>
-      <a href="#audit">Free Audit</a>
-      <a href="#certifications">Credentials</a>
-      <a href="#faq">FAQ</a>
-      <a href="mailto:huzaifafaisal5333@gmail.com">Email</a>
-      <a href="https://wa.me/923125815333" target="_blank" rel="noopener">WhatsApp</a>
-      <a class="footer-linkedin linkedin-link" href="https://www.linkedin.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452z"/></svg> Connect on LinkedIn</a>
-      <a href="tel:+923125815333">+92 312 5815333</a>
-    </nav>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>Huzaifa Faisal</h3>
+        <p>SEO Strategist and Team Lead<br>Lahore, Pakistan. Working worldwide.</p>
+        <div class="footer-actions">
+          <a class="f-wa" href="https://wa.me/923125815333" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="f-li linkedin-link" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="f-mail" href="mailto:huzaifafaisal5333@gmail.com">Email</a>
+        </div>
+      </div>
+      <nav class="footer-col" aria-label="Footer navigation">
+        <b>Quick Links</b>
+        <a href="#services">Services</a>
+        <a href="#work">Case Studies</a>
+        <a href="#about">About</a>
+        <a href="#audit">Free SEO Audit</a>
+      </nav>
+      <div class="footer-col">
+        <b>Contact</b>
+        <a href="tel:+923125815333">+92 312 5815333</a>
+        <a href="mailto:huzaifafaisal5333@gmail.com">huzaifafaisal5333@gmail.com</a>
+        <a href="#contact">Lahore, Pakistan</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Huzaifa Faisal. All rights reserved.</span>
+      <span>SEO Specialist</span>
+    </div>
   </div>
 </footer>
 
@@ -985,12 +1008,12 @@ function updateAudit(){
 updateAudit();
 
 /* Tools */
-var tools = ['Google Search Console','Google Analytics 4','Ahrefs','SEMrush','Screaming Frog','Microsoft Clarity','Excel','Canva'];
+var tools = ['Google Search Console','Google Analytics 4','Google Tag Manager','Ahrefs','SEMrush','Screaming Frog','Microsoft Clarity','Keywords Everywhere','Google Business Profile','Bing Webmaster Tools','PageSpeed Insights','WordPress','Rank Math','Excel','Canva'];
 var toolsGrid = document.getElementById('toolsGrid');
 tools.forEach(function(t){
   var span = document.createElement('span');
   span.className = 'tool';
-  span.innerHTML = '<i></i>' + t;
+  span.innerHTML = '<i>' + t.charAt(0) + '</i><span>' + t + '</span>';
   toolsGrid.appendChild(span);
 });
 
